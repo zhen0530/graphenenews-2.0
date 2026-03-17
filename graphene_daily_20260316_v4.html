@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>石墨烯新闻日报 · 2026年3月16日</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1527;
+    --card: #131a2e;
+    --card2: #1a2240;
+    --border: #1e2d4a;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --accent6: #ec4899;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1a35 50%, #0a1525 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+
+  .logo-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+
+  .logo-text p {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 1px;
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text2);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(180deg, #0f1a35 0%, var(--bg) 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    animation: fadeInDown 0.5s ease;
+  }
+
+  .hero h2 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    animation: fadeInUp 0.6s ease;
+  }
+
+  .hero h2 span {
+    background: linear-gradient(135deg, var(--accent), #a78bfa, var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text2);
+    margin-bottom: 40px;
+    animation: fadeInUp 0.7s ease;
+  }
+
+  /* ===== STATS ===== */
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 130px;
+    transition: transform 0.2s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); }
+
+  .stat-num {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SOURCES BADGE ===== */
+  .sources-section {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 40px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text3);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .sources-grid {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .source-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--text2);
+  }
+
+  .source-badge:hover {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+    color: var(--accent);
+  }
+
+  .source-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ===== NEWS CARD ===== */
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+    animation: fadeInUp 0.5s ease both;
+  }
+
+  .news-card:hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    transform: translateY(-2px);
+  }
+
+  .news-card.expanded {
+    box-shadow: 0 12px 50px rgba(0,212,255,0.08);
+  }
+
+  .card-header {
+    padding: 28px 32px;
+    cursor: pointer;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .card-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card-meta-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .tag-date {
+    background: rgba(100,116,139,0.15);
+    color: var(--text3);
+    border: 1px solid var(--border);
+  }
+
+  .tag-source {
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .card-summary {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  .card-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .toggle-arrow {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: transform 0.3s;
+  }
+
+  .news-card.expanded .toggle-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* ===== CARD BODY (expanded) ===== */
+  .card-body {
+    display: none;
+    padding: 0 32px 32px;
+    border-top: 1px solid var(--border);
+    margin: 0 0;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .card-body.show {
+    display: block;
+  }
+
+  .body-section {
+    padding-top: 24px;
+  }
+
+  .body-section h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .body-section h4::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .body-text {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text2);
+  }
+
+  .body-text p { margin-bottom: 14px; }
+  .body-text p:last-child { margin-bottom: 0; }
+
+  .highlight-box {
+    background: var(--card2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text2);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .data-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .data-item .d-label {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .data-item .d-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 8px 16px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .source-link:hover {
+    background: rgba(0,212,255,0.15);
+  }
+
+  /* ===== LEFT ACCENT BAR ===== */
+  .news-card .accent-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 20px 0 0 20px;
+  }
+
+  /* ===== SEPARATOR ===== */
+  .date-sep {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 24px;
+  }
+
+  .date-sep-line { flex: 1; height: 1px; background: var(--border); }
+
+  .date-sep-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    color: var(--text3);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== UTILITY ===== */
+  .tag-defense  { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+  .tag-bio      { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+  .tag-market   { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+  .tag-energy   { background: rgba(124,58,237,0.12); color: #a78bfa; border: 1px solid rgba(124,58,237,0.25); }
+  .tag-textile  { background: rgba(236,72,153,0.12); color: #f472b6; border: 1px solid rgba(236,72,153,0.25); }
+  .tag-science  { background: rgba(0,212,255,0.12);  color: #22d3ee; border: 1px solid rgba(0,212,255,0.25); }
+  .tag-china    { background: rgba(239,68,68,0.08);  color: #fca5a5; border: 1px solid rgba(239,68,68,0.15); }
+  .tag-epa      { background: rgba(16,185,129,0.08); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.15); }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    background: var(--accent2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    transition: transform 0.2s;
+    z-index: 200;
+    text-decoration: none;
+    color: white;
+  }
+  .scroll-top:hover { transform: scale(1.1); }
+
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .hero { padding: 40px 20px 30px; }
+    .hero h2 { font-size: 28px; }
+    main { padding: 0 20px 60px; }
+    .card-header { padding: 20px; }
+    .card-body { padding: 0 20px 20px; }
+    .sources-section { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">⬡</div>
+      <div class="logo-text">
+        <h1>石墨烯新闻日报</h1>
+        <p>Graphene Daily · AI 聚合</p>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="#news-0316" class="nav-btn">3月16日</a>
+      <a href="#news-others" class="nav-btn">近期新闻</a>
+      <a href="https://www.graphene-info.com/" target="_blank" class="nav-btn">graphene-info</a>
+      <a href="http://www.graphene.tv/" target="_blank" class="nav-btn">graphene.tv</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-date">📅 2026年3月16日  ·  实时聚合</div>
+  <h2>石墨烯全球资讯<br><span>今日要闻汇编</span></h2>
+  <p class="hero-sub">来源涵盖 graphene-info.com · graphene.tv · Google新闻 · 新华社 · 新浪财经<br>所有内容均经 AI 翻译精译，点击卡片展开完整详情</p>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" style="color:#00d4ff">12</div>
+      <div class="stat-label">本次收录新闻</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#10b981">9</div>
+      <div class="stat-label">3月16日当日</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#a78bfa">5</div>
+      <div class="stat-label">来源渠道</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#f59e0b">6</div>
+      <div class="stat-label">领域覆盖</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOURCES -->
+<div class="sources-section">
+  <div class="section-title">数据来源</div>
+  <div class="sources-grid">
+    <a href="https://www.graphene-info.com/" target="_blank" class="source-badge">
+      <span class="source-dot" style="background:#00d4ff"></span>
+      graphene-info.com
+      <span style="font-size:11px;background:rgba(0,212,255,0.12);padding:2px 7px;border-radius:10px;color:#00d4ff">7篇</span>
+    </a>
+    <a href="http://www.graphene.tv/" target="_blank" class="source-badge">
+      <span class="source-dot" style="background:#ef4444"></span>
+      graphene.tv（石墨烯网）
+      <span style="font-size:11px;background:rgba(239,68,68,0.1);padding:2px 7px;border-radius:10px;color:#ef4444">4篇</span>
+    </a>
+    <a href="https://www.google.com/search?q=graphene&tbm=nws" target="_blank" class="source-badge">
+      <span class="source-dot" style="background:#10b981"></span>
+      Google 新闻
+      <span style="font-size:11px;background:rgba(16,185,129,0.1);padding:2px 7px;border-radius:10px;color:#10b981">2篇</span>
+    </a>
+    <a href="https://www.xinhuanet.com/" target="_blank" class="source-badge">
+      <span class="source-dot" style="background:#f59e0b"></span>
+      新华社
+      <span style="font-size:11px;background:rgba(245,158,11,0.1);padding:2px 7px;border-radius:10px;color:#f59e0b">1篇</span>
+    </a>
+    <a href="https://finance.sina.com.cn/" target="_blank" class="source-badge">
+      <span class="source-dot" style="background:#ec4899"></span>
+      新浪财经
+      <span style="font-size:11px;background:rgba(236,72,153,0.1);padding:2px 7px;border-radius:10px;color:#ec4899">1篇</span>
+    </a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ===== 3月16日新闻 ===== -->
+  <div id="news-0316">
+    <div class="date-sep">
+      <div class="date-sep-line"></div>
+      <div class="date-sep-label">🗓 2026年3月16日 · 当日新闻</div>
+      <div class="date-sep-line"></div>
+    </div>
+  </div>
+
+  <!-- 1. Adisyn -->
+  <div class="news-card" style="animation-delay:0.05s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(239,68,68,0.15);color:#f87171">01</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">graphene-info.com</span>
+          <span class="tag tag-defense">🛡️ 国防科技</span>
+        </div>
+        <div class="card-title">Adisyn 成立专注石墨烯雷达的全新国防科技子公司</div>
+        <div class="card-summary">澳大利亚上市公司 Adisyn 宣布成立新的国防科技子公司，聚焦于利用石墨烯材料研发先进雷达吸波技术，目标实现超越现有技术水平的信号衰减性能，为军事隐身应用打开新局面。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>澳大利亚高性能材料公司 Adisyn Limited（ASX: AI1）于2026年3月16日正式宣布，成立一家全新的全资国防科技子公司，专门聚焦于石墨烯增强雷达吸波材料（RAM）的研发与商业化。</p>
+          <p>该子公司将承接并加速 Adisyn 现有的石墨烯 RAM 研究项目。据公司披露，目前其石墨烯基吸波材料已在实验室测试中实现了 <strong>20 dB 的雷达信号衰减</strong>，相当于将雷达截面积降低至原始值的 1%，而公司的最终目标是达到 <strong>30 dB</strong>（信号强度降低至原值的 0.1%）。</p>
+          <div class="highlight-box">
+            "通过成立专属国防子公司，我们能够更有针对性地吸引国防领域的战略投资与合作伙伴，并以更快速度推动石墨烯雷达吸波技术走向实际应用。" — Adisyn 管理层声明
+          </div>
+          <p>成立独立子公司的战略意图在于：为国防相关业务划定清晰的组织边界，便于引入专项资金，以及与国防承包商、政府机构开展针对性的合作谈判。石墨烯因其卓越的导电性与可调谐的电磁特性，被认为是下一代隐身材料的核心候选。</p>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">当前衰减性能</div><div class="d-value">20 dB</div></div>
+            <div class="data-item"><div class="d-label">目标衰减性能</div><div class="d-value">30 dB</div></div>
+            <div class="data-item"><div class="d-label">母公司交易所</div><div class="d-value">ASX: AI1</div></div>
+            <div class="data-item"><div class="d-label">应用领域</div><div class="d-value">军事隐身/RAM</div></div>
+          </div>
+          <p>这一举措标志着 Adisyn 正式从材料研发公司向国防技术供应商转型，在全球各国对新型隐身技术需求持续上升的背景下，具有重要战略价值。</p>
+        </div>
+        <a class="source-link" href="https://www.graphene-info.com/adisyn-establishes-new-defense-technology-subsidiary-focused-graphene-radar" target="_blank">🔗 查看原文（英文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CVD Market Report -->
+  <div class="news-card" style="animation-delay:0.1s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(245,158,11,0.15);color:#fbbf24">02</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">graphene-info.com</span>
+          <span class="tag tag-market">📊 市场报告</span>
+        </div>
+        <div class="card-title">Graphene-Info 发布新版 CVD 石墨烯市场报告（2026年版）</div>
+        <div class="card-summary">权威石墨烯信息平台 Graphene-Info 正式发布其最新版 CVD（化学气相沉积）石墨烯市场分析报告，全面覆盖当前行业格局、主要厂商、技术趋势与市场预测，为投资者与行业从业者提供系统性参考。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>报告详情</h4>
+        <div class="body-text">
+          <p>Graphene-Info 于2026年3月16日正式推出其第三版 CVD 石墨烯市场报告，这是迄今为止最全面的 CVD 石墨烯行业分析文件之一。</p>
+          <p>CVD 石墨烯是品质最高的石墨烯形式之一，通过化学气相沉积工艺在金属基底上生长出大面积单层或多层石墨烯薄膜，广泛应用于半导体、柔性电子、传感器等高端领域。</p>
+          <div class="highlight-box">
+            报告内容涵盖：全球 CVD 石墨烯产业链概览、主要生产商与技术路线对比、应用场景与终端市场需求、未来5年市场规模预测及投资机会分析。
+          </div>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">报告版本</div><div class="d-value">第三版</div></div>
+            <div class="data-item"><div class="d-label">发布机构</div><div class="d-value">Graphene-Info</div></div>
+            <div class="data-item"><div class="d-label">核心技术</div><div class="d-value">CVD 石墨烯</div></div>
+            <div class="data-item"><div class="d-label">应用方向</div><div class="d-value">半导体/柔性电子/传感器</div></div>
+          </div>
+          <p>该报告以付费形式向行业专业人士、投资机构和研究人员提供，是目前市场上对 CVD 石墨烯商业化状态最系统的分析之一。</p>
+        </div>
+        <a class="source-link" href="https://www.graphene-info.com/graphene-info-launches-new-version-its-cvd-graphene-market-report-3" target="_blank">🔗 查看原文（英文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. GO Quantum Dots -->
+  <div class="news-card" style="animation-delay:0.15s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(16,185,129,0.15);color:#34d399">03</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">graphene-info.com</span>
+          <span class="tag tag-bio">🔬 生物医学</span>
+        </div>
+        <div class="card-title">氧化石墨烯量子点实现抑郁症生物标志物超灵敏传感，检测限低至 0.6 nM</div>
+        <div class="card-summary">最新研究利用氧化石墨烯量子点（GOQD）构建的电化学生物传感器，成功实现了对抑郁症关键生物标志物——5-羟色胺（血清素）的超低浓度检测，检测限达到 0.6 nM，为抑郁症的早期诊断开辟新途径。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>研究详情</h4>
+        <div class="body-text">
+          <p>发表于国际学术期刊的最新研究成果显示，研究人员成功利用氧化石墨烯量子点（Graphene Oxide Quantum Dots, GOQD）开发出一种高性能电化学生物传感器，专门用于检测抑郁症的核心生物标志物——5-羟色胺（5-HT，俗称血清素）。</p>
+          <p>5-羟色胺是大脑中调节情绪、睡眠和食欲的重要神经递质，其血液或脑脊液中的浓度异常与抑郁症的发生密切相关。目前传统检测方法成本高、耗时长，难以实现即时临床诊断。</p>
+          <div class="highlight-box">
+            核心突破：基于 GOQD 的传感器检测限达到 <strong>0.6 nM</strong>（纳摩尔每升），线性检测范围宽、选择性强，在实际血清样品中表现出优异的抗干扰能力。
+          </div>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">检测限 (LOD)</div><div class="d-value">0.6 nM</div></div>
+            <div class="data-item"><div class="d-label">目标生物标志物</div><div class="d-value">5-羟色胺 (5-HT)</div></div>
+            <div class="data-item"><div class="d-label">传感器类型</div><div class="d-value">电化学传感</div></div>
+            <div class="data-item"><div class="d-label">核心材料</div><div class="d-value">氧化石墨烯量子点</div></div>
+          </div>
+          <p>氧化石墨烯量子点具有尺寸小（通常 &lt;10 nm）、比表面积极大、官能团丰富、生物相容性好等特点，非常适合作为生物传感器的信号放大平台。这项研究为开发基于纳米材料的精神疾病早期诊断工具提供了重要思路。</p>
+        </div>
+        <a class="source-link" href="https://www.graphene-info.com/graphene-oxide-quantum-dots-enable-biosensing-depression-biomarkers" target="_blank">🔗 查看原文（英文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. GMG EPA -->
+  <div class="news-card" style="animation-delay:0.2s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(16,185,129,0.15);color:#34d399">04</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">NewsFileCorp / Google新闻</span>
+          <span class="tag tag-epa">✅ EPA认证</span>
+          <span class="tag tag-market">涂料/能源</span>
+        </div>
+        <div class="card-title">GMG 旗下石墨烯散热涂层 THERMAL-XR® 获美国 EPA 批准，正式开启美国市场销售</div>
+        <div class="card-summary">澳大利亚石墨烯制造集团（GMG）宣布，其旗下用于散热管理的石墨烯基涂料产品 THERMAL-XR® 已正式获得美国环境保护局（EPA）批准，这标志着该产品可合法进入全球最大的消费市场进行商业销售。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>澳大利亚石墨烯制造集团 Graphene Manufacturing Group（GMG）于2026年3月16日发出重大公告：其核心产品 THERMAL-XR® 石墨烯散热涂层已获得美国环境保护局（EPA）正式注册批准，在美国市场销售的所有法律障碍已全部清除。</p>
+          <p>THERMAL-XR® 是一款以石墨烯为核心成分的专利功能涂层，其主要特性是优异的导热性能。该产品可涂覆于建筑外墙、屋顶、工业设备等表面，通过石墨烯卓越的热传导特性显著提升散热效率，从而降低空调制冷能耗，适用于气候炎热地区的建筑节能改造。</p>
+          <div class="highlight-box">
+            EPA 注册意义：在美国，含特定活性成分的涂层产品须经 EPA 审查注册方可销售。GMG 的 THERMAL-XR® 获批，意味着其石墨烯配方已通过美国最严格的合规审查，可以在全球最大单一经济体自由销售。
+          </div>
+          <p>GMG 的商业化路径已日渐清晰：此前该公司已在澳大利亚及部分亚太市场获得初步销售，EPA 批准使其正式打通北美渠道。该公司同时布局石墨烯基铝离子电池，是全球少数同时在能源存储和功能涂层两大领域推进商业化的石墨烯企业。</p>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">公司</div><div class="d-value">GMG (ASX: GMG)</div></div>
+            <div class="data-item"><div class="d-label">产品</div><div class="d-value">THERMAL-XR®</div></div>
+            <div class="data-item"><div class="d-label">核心功能</div><div class="d-value">石墨烯散热涂层</div></div>
+            <div class="data-item"><div class="d-label">获批机构</div><div class="d-value">美国 EPA</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="https://www.newsfilecorp.com/release/288616/THERMALXRR-Sales-in-the-United-States-to-Commence-After-GMG-Receives-U.S.-EPA-Approval" target="_blank">🔗 查看原文（英文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. HydroGraph EPA -->
+  <div class="news-card" style="animation-delay:0.25s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(16,185,129,0.15);color:#34d399">05</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">grapheneuses.org / Google新闻</span>
+          <span class="tag tag-epa">✅ EPA认证</span>
+        </div>
+        <div class="card-title">HydroGraph 分形石墨烯获美国 EPA 商业许可，石墨烯杀菌剂正式合规</div>
+        <div class="card-summary">加拿大清洁科技公司 HydroGraph Clean Power 宣布，其专有的"分形石墨烯"产品已获得美国 EPA 的商业许可，该石墨烯材料可作为杀菌活性成分用于消毒类产品，是石墨烯材料获得 EPA 正式认可的重要里程碑。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>加拿大石墨烯技术公司 HydroGraph Clean Power Inc. 于2026年3月16日宣布一项重要里程碑：公司独有的"分形石墨烯"（Fractal Graphene）材料已获得美国环境保护局（EPA）正式颁发的商业使用许可证。</p>
+          <p>HydroGraph 的分形石墨烯通过爆炸法合成，具有独特的高度多孔分形网络结构，这种结构赋予其极大的比表面积和活性位点密度。此次 EPA 批准的核心在于，该材料被认可可作为<strong>杀菌活性成分（Antimicrobial Active Ingredient）</strong>使用，即可合法添加到消毒产品、抗菌涂层中。</p>
+          <div class="highlight-box">
+            "这是石墨烯材料进入美国受监管消费品市场的重要突破。EPA 对分形石墨烯杀菌功效的认可，为其在医疗器械涂层、公共卫生消毒产品等领域的应用铺平了道路。" — HydroGraph 管理层
+          </div>
+          <p>值得注意的是，这也是继 GMG 的 THERMAL-XR® 同日获批之后，当天第二条关于石墨烯产品获 EPA 认可的消息，显示出石墨烯材料在美国监管合规领域正在加速推进。</p>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">公司</div><div class="d-value">HydroGraph Clean Power</div></div>
+            <div class="data-item"><div class="d-label">材料类型</div><div class="d-value">分形石墨烯</div></div>
+            <div class="data-item"><div class="d-label">合成方法</div><div class="d-value">爆炸法</div></div>
+            <div class="data-item"><div class="d-label">EPA 认可用途</div><div class="d-value">杀菌活性成分</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="https://www.grapheneuses.org/epa-grants-us-commercial-clearance-for-fractal-graphene/" target="_blank">🔗 查看原文（英文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 厦大自旋注入 -->
+  <div class="news-card" style="animation-delay:0.3s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(0,212,255,0.15);color:#22d3ee">06</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">新浪财经 / 福建日报</span>
+          <span class="tag tag-science">🔬 基础科研</span>
+          <span class="tag tag-china">🇨🇳 中国科研</span>
+        </div>
+        <div class="card-title">厦大张荣院士团队攻克室温石墨烯高效自旋注入难题，成果发表 Nature Communications</div>
+        <div class="card-summary">厦门大学张荣院士与傅德颐副教授团队在石墨烯自旋电子学领域取得重大突破，在室温条件下实现了 25% 的石墨烯自旋注入效率，相关成果发表于国际顶刊《自然·通讯》，对自旋场效应晶体管等未来量子器件具有重要意义。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>研究详情</h4>
+        <div class="body-text">
+          <p>厦门大学半导体光子学研究中心张荣院士团队与傅德颐副教授携手，历经多年攻关，在室温条件下成功实现了石墨烯高效自旋注入，注入效率高达 <strong>25%</strong>，突破了长期以来限制石墨烯自旋电子学发展的核心瓶颈。相关研究成果于2026年3月16日正式发表于国际顶级期刊《自然·通讯》（Nature Communications）。</p>
+          <p><strong>研究背景</strong>：自旋电子学（Spintronics）是利用电子自旋状态而非电荷来存储和传输信息的新型技术路径，理论上能耗极低、速度极快。石墨烯由于其超长的自旋弛豫时间（自旋信息可在其中长距离传播而不消散），被认为是理想的自旋传输通道材料。</p>
+          <div class="highlight-box">
+            核心难题：将自旋极化电流"注入"石墨烯时，由于接触界面的电导失配问题，注入效率极低——此前室温下通常不超过几个百分点。厦大团队通过优化隧穿势垒层设计，将注入效率提升至 25%，为实用化自旋器件迈出关键一步。
+          </div>
+          <p>自旋场效应晶体管（Spin-FET）是自旋电子学的旗舰器件，若能实用化，将在量子计算、超低功耗集成电路等领域开启革命性应用。此次厦大团队的突破为该器件的实现提供了重要的基础物理验证。</p>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">自旋注入效率</div><div class="d-value">25%（室温）</div></div>
+            <div class="data-item"><div class="d-label">发表期刊</div><div class="d-value">Nature Communications</div></div>
+            <div class="data-item"><div class="d-label">研究单位</div><div class="d-value">厦门大学</div></div>
+            <div class="data-item"><div class="d-label">主要研究者</div><div class="d-value">张荣院士 · 傅德颐</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="https://finance.sina.com.cn/jjxw/2026-03-16/doc-inhrcpia2941849.shtml" target="_blank">🔗 查看原文（中文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 石墨烯纱线面料 -->
+  <div class="news-card" style="animation-delay:0.35s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(236,72,153,0.15);color:#f472b6">07</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">新华社</span>
+          <span class="tag tag-textile">👘 纺织/可穿戴</span>
+          <span class="tag tag-china">🇨🇳 中国产业</span>
+        </div>
+        <div class="card-title">石墨烯纱线面料引领健康穿戴新潮流，亮相2026纺联春季联展</div>
+        <div class="card-summary">新华社报道，在2026年纺联春季联展上，多家企业展出了以石墨烯纱线为核心的功能性面料，凭借远红外保暖、抗菌抑菌、吸湿速干等多重功效，成为展会焦点，预示石墨烯纺织品正从小众走向主流消费市场。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>据新华社2026年3月16日报道，正在举行的纺联春季面辅料联展上，石墨烯功能性纺织材料成为一大亮点。多家纺织企业展示了将石墨烯融入纱线和面料的创新产品，吸引大量品牌买家驻足体验。</p>
+          <p>石墨烯纱线是将石墨烯片层（或氧化石墨烯经还原处理后）均匀分散在纤维中制成的功能性纱线。依据石墨烯的独特物理化学特性，这类面料具备多项传统面料不具备的功效：</p>
+          <div class="highlight-box">
+            <strong>石墨烯面料主要功效：</strong><br>
+            ① 远红外辐射保暖：石墨烯能高效吸收并辐射人体体温对应的远红外波段，提升保暖效果<br>
+            ② 广谱抗菌：石墨烯锋利边缘可破坏细菌细胞膜，同时吸附并抑制细菌繁殖<br>
+            ③ 吸湿速干：依托石墨烯的高导热性快速散发汗液<br>
+            ④ 抗静电：石墨烯优异的导电性使面料具备天然抗静电特性
+          </div>
+          <p>随着国内石墨烯规模化生产成本持续下降，石墨烯纺织品已从高端定制向大众消费品方向演进。业内人士指出，石墨烯含量标准化检测体系的建立，正在推动这一品类进入更规范的市场竞争阶段。</p>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">展会名称</div><div class="d-value">纺联春季联展</div></div>
+            <div class="data-item"><div class="d-label">核心材料</div><div class="d-value">石墨烯纱线面料</div></div>
+            <div class="data-item"><div class="d-label">主要功效</div><div class="d-value">保暖/抗菌/速干</div></div>
+            <div class="data-item"><div class="d-label">来源</div><div class="d-value">新华社</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="https://news.qq.com/rain/a/20260316A07GZD00" target="_blank">🔗 查看原文（中文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 碳垣纺织展 -->
+  <div class="news-card" style="animation-delay:0.4s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(236,72,153,0.15);color:#f472b6">08</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">graphene.tv（石墨烯网）</span>
+          <span class="tag tag-textile">👘 纺织展览</span>
+          <span class="tag tag-china">🇨🇳 中国企业</span>
+        </div>
+        <div class="card-title">碳垣新材料亮相2026春夏国际纺织面辅料展，展示全系石墨烯功能面料</div>
+        <div class="card-summary">石墨烯功能材料企业碳垣新材料积极参展2026春夏国际纺织面辅料博览会，重点展示其自主研发的石墨烯改性纱线、复合面料及应用解决方案，受到服装品牌和面料采购商的广泛关注。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>据石墨烯网（graphene.tv）2026年3月16日报道，碳垣新材料科技有限公司携全线石墨烯功能面料产品参加本届春夏国际纺织面辅料博览会，展台人气旺盛，成为展馆内的热门打卡展位之一。</p>
+          <p>碳垣新材料专注于石墨烯在纺织领域的规模化应用，其产品线涵盖石墨烯改性锦纶、腈纶、涤纶等多种纤维基材，形成了从原料到成品面料的完整产业链。</p>
+          <div class="highlight-box">
+            此次展出产品的核心亮点在于石墨烯含量可实现精准定制，并附有第三方检测报告支撑，针对日益关注功能真实性的品牌买家推出了"含量可查、性能可验"的解决方案。
+          </div>
+          <p>纺织石墨烯市场竞争正在加剧，碳垣新材料通过参加国际纺织类展览，积极拓展海外市场，同时也在积累行业认知与品牌背书。</p>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">企业</div><div class="d-value">碳垣新材料</div></div>
+            <div class="data-item"><div class="d-label">展会</div><div class="d-value">春夏国际纺织面辅料展</div></div>
+            <div class="data-item"><div class="d-label">产品方向</div><div class="d-value">石墨烯改性功能面料</div></div>
+            <div class="data-item"><div class="d-label">差异化</div><div class="d-value">含量精准可查</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="http://www.graphene.tv/20260316151592/" target="_blank">🔗 查看原文（中文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. 连云港介原科技 -->
+  <div class="news-card" style="animation-delay:0.45s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(0,212,255,0.15);color:#22d3ee">09</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">graphene.tv（石墨烯网）</span>
+          <span class="tag tag-science">🏭 产业化</span>
+          <span class="tag tag-china">🇨🇳 中国企业</span>
+        </div>
+        <div class="card-title">北京石墨烯研究院孵化企业介原科技在连云港正式开业，聚焦悬空石墨烯技术产业化</div>
+        <div class="card-summary">由北京石墨烯研究院（BGI）孵化的高科技企业连云港介原科技有限公司在江苏连云港正式开业，将专注于"悬空石墨烯"这一世界前沿技术的规模化生产与应用开发，标志着中国石墨烯科技成果转化持续加速。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>据石墨烯网2026年3月16日报道，连云港介原科技有限公司举行开业庆典，公司由北京石墨烯研究院（Beijing Graphene Institute, BGI）孵化落地，选址江苏连云港高新区，正式开启悬空石墨烯的产业化进程。</p>
+          <p><strong>悬空石墨烯</strong>（Free-standing Graphene / Suspended Graphene）是指在无任何基底支撑的条件下制备的独立石墨烯薄膜。由于石墨烯在有支撑的情况下，其载流子迁移率会受到基底散射的严重限制，而悬空形态的石墨烯能够最大程度保留其理论物理性质——如超高载流子迁移率（理论值约 200,000 cm²/V·s）和本征热导率，是研究石墨烯本征性质及高性能器件制备的关键材料。</p>
+          <div class="highlight-box">
+            介原科技的成立是北京石墨烯研究院科技成果转化体系的典型案例。BGI 自2019年成立以来，已陆续孵化多家专注于不同石墨烯应用方向的企业，形成"院所研发 + 企业产业化"的协同模式。
+          </div>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">企业名称</div><div class="d-value">介原科技</div></div>
+            <div class="data-item"><div class="d-label">孵化机构</div><div class="d-value">北京石墨烯研究院 (BGI)</div></div>
+            <div class="data-item"><div class="d-label">落地地点</div><div class="d-value">江苏连云港</div></div>
+            <div class="data-item"><div class="d-label">核心技术</div><div class="d-value">悬空石墨烯</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="http://www.graphene.tv/20260316151597/" target="_blank">🔗 查看原文（中文）</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== 近期新闻 ===== -->
+  <div id="news-others">
+    <div class="date-sep" style="margin-top:56px">
+      <div class="date-sep-line"></div>
+      <div class="date-sep-label">📁 近期新闻（3月14–15日）</div>
+      <div class="date-sep-line"></div>
+    </div>
+  </div>
+
+  <!-- 10. Si@rGO -->
+  <div class="news-card" style="animation-delay:0.5s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(124,58,237,0.15);color:#a78bfa">10</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-16</span>
+          <span class="tag tag-source">graphene.tv / CEJ</span>
+          <span class="tag tag-energy">⚡ 储能电池</span>
+        </div>
+        <div class="card-title">深圳技术大学团队开发压缩焦耳热法制备 Si@rGO 复合材料，大幅提升锂电池性能</div>
+        <div class="card-summary">深圳技术大学杨帆团队在《化学工程学报》发表研究，通过"压缩焦耳热"这一快速制备方法，成功将硅颗粒均匀包覆于还原氧化石墨烯中，制得 Si@rGO 复合负极材料，显著改善了硅基负极的循环稳定性与库仑效率。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>研究详情</h4>
+        <div class="body-text">
+          <p>深圳技术大学杨帆团队的最新研究成果发表于《化学工程学报》（Chemical Engineering Journal），提出了一种制备硅/还原氧化石墨烯（Si@rGO）复合锂电池负极材料的新型快速方法——<strong>压缩焦耳热法</strong>（Compressed Joule Heating）。</p>
+          <p><strong>技术背景</strong>：硅是理论容量（约3580 mAh/g）远高于传统石墨（372 mAh/g）的下一代锂电池负极材料，但其充放电过程中高达300%的体积膨胀导致颗粒粉化、极片开裂，严重制约循环寿命。用还原氧化石墨烯包覆硅颗粒是目前最主流的解决思路，但传统制备工艺耗时且难以均匀包覆。</p>
+          <div class="highlight-box">
+            <strong>压缩焦耳热法核心优势</strong>：通过对压缩成型的 Si/GO 混合物施加瞬间大电流，利用焦耳热（I²R）在极短时间内（毫秒~秒级）将氧化石墨烯原位还原，同时形成致密均匀的 Si@rGO 核壳结构，制备效率比传统高温热处理提升数十倍。
+          </div>
+          <p>实验结果显示，以该方法制备的 Si@rGO 负极在500次循环后仍保持初始容量的80%以上，库仑效率接近99.5%，展现出优异的电化学稳定性。</p>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">研究单位</div><div class="d-value">深圳技术大学</div></div>
+            <div class="data-item"><div class="d-label">主要作者</div><div class="d-value">杨帆 团队</div></div>
+            <div class="data-item"><div class="d-label">发表期刊</div><div class="d-value">Chemical Engineering Journal</div></div>
+            <div class="data-item"><div class="d-label">500次循环容量保持</div><div class="d-value">&gt;80%</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="http://www.graphene.tv/20260316151589/" target="_blank">🔗 查看原文（中文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Lyten -->
+  <div class="news-card" style="animation-delay:0.55s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(124,58,237,0.15);color:#a78bfa">11</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 2026-03-15</span>
+          <span class="tag tag-source">graphene-info.com</span>
+          <span class="tag tag-energy">⚡ 电池/并购</span>
+        </div>
+        <div class="card-title">Lyten 收购 Northvolt 旗下 ReVolt 电池回收工厂，扩大锂硫电池生产布局</div>
+        <div class="card-summary">美国石墨烯/锂硫电池公司 Lyten 宣布收购已破产的瑞典电池巨头 Northvolt 旗下的 ReVolt 电池回收和制造工厂，此举将大幅提升 Lyten 的生产能力并完善其电池材料回收体系。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>美国初创公司 Lyten Inc. 于2026年3月15日宣布，已完成对 Northvolt 旗下电池回收业务 ReVolt Technology 的相关工厂收购。Northvolt 曾是欧洲最重要的动力电池独角兽，但因资金链断裂于2024-2025年间相继申请破产保护，其资产被陆续出售。</p>
+          <p>Lyten 的核心技术是以石墨烯为碳骨架的<strong>锂硫（Li-S）电池</strong>。与传统锂离子电池相比，锂硫电池理论能量密度高出2-3倍，且硫资源储量丰富、成本低廉，被认为是下一代电动汽车电池的重要候选方向。此前 Lyten 已获得来自美国军方和商业客户的多份合同。</p>
+          <div class="highlight-box">
+            此次收购使 Lyten 获得了现成的电池制造基础设施，避免了从零开始建厂的高额投资，同时吸纳了 Northvolt 的部分技术人才与设备，预计将大幅提前其量产时间表。
+          </div>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">收购方</div><div class="d-value">Lyten Inc.</div></div>
+            <div class="data-item"><div class="d-label">被收购资产</div><div class="d-value">ReVolt / Northvolt</div></div>
+            <div class="data-item"><div class="d-label">核心技术</div><div class="d-value">石墨烯基锂硫电池</div></div>
+            <div class="data-item"><div class="d-label">战略意义</div><div class="d-value">获得制造基础设施</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="https://www.graphene-info.com/lyten-acquire-northvolt-revolt-battery-recycling-plant" target="_blank">🔗 查看原文（英文）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. Hawkeye Bio -->
+  <div class="news-card" style="animation-delay:0.6s" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num" style="background:rgba(16,185,129,0.15);color:#34d399">12</div>
+      <div class="card-meta-wrap">
+        <div class="card-tags">
+          <span class="tag tag-date">📅 近期</span>
+          <span class="tag tag-source">graphene-info.com</span>
+          <span class="tag tag-bio">🔬 生物传感器 / 专利</span>
+        </div>
+        <div class="card-title">Hawkeye Bio 获得美国专利，石墨烯生物传感器平台可实现实时分子级检测</div>
+        <div class="card-summary">医疗科技公司 Hawkeye Bio 宣布获得一项核心美国专利，其石墨烯场效应晶体管（GFET）生物传感器平台能够在无标记条件下实时、高灵敏地检测多种生物分子，为液体活检和即时诊断（POCT）提供全新技术基础。</div>
+        <div class="card-toggle"><span class="toggle-arrow">▼</span> 展开全文</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="body-section">
+        <h4>新闻详情</h4>
+        <div class="body-text">
+          <p>医疗诊断技术公司 Hawkeye Bio 宣布获授一项美国专利，核心技术为基于石墨烯场效应晶体管（GFET）的生物传感器平台，该平台可在无荧光标记的前提下，直接、实时地检测血液或其他体液中的特定生物分子（如肿瘤 DNA、蛋白质生物标志物等）。</p>
+          <p>GFET 传感器利用石墨烯表面极高的电荷灵敏度：当目标分子与功能化后的石墨烯表面结合时，会改变栅极处的电场，从而产生可测量的电流变化，实现超灵敏检测。</p>
+          <div class="highlight-box">
+            相较于传统 PCR 等核酸检测方法，GFET 传感器无需扩增步骤，理论上可实现单分子级别的检测，且响应速度快（分钟级），适合即时诊断（POCT）场景。
+          </div>
+          <div class="data-grid">
+            <div class="data-item"><div class="d-label">公司</div><div class="d-value">Hawkeye Bio</div></div>
+            <div class="data-item"><div class="d-label">传感器类型</div><div class="d-value">石墨烯场效应晶体管 GFET</div></div>
+            <div class="data-item"><div class="d-label">检测方式</div><div class="d-value">无标记实时检测</div></div>
+            <div class="data-item"><div class="d-label">应用场景</div><div class="d-value">液体活检 / POCT</div></div>
+          </div>
+        </div>
+        <a class="source-link" href="https://www.graphene-info.com/hawkeye-bio-granted-us-patent-graphene-biosensor-platform" target="_blank">🔗 查看原文（英文）</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-size:28px;margin-bottom:12px">⬡</div>
+  <p><strong>石墨烯新闻日报 · 2026年3月16日</strong></p>
+  <p style="margin-top:8px">来源：graphene-info.com · graphene.tv · Google新闻 · 新华社 · 新浪财经</p>
+  <p style="margin-top:6px;color:#334155">本日报由 AI 自动聚合抓取并翻译生成，内容经人工审校。仅供学术与行业研究参考，不构成投资建议。</p>
+  <p style="margin-top:12px;font-size:11px;color:#1e293b">生成时间：2026年3月17日 01:01 · WorkBuddy AI</p>
+</footer>
+
+<!-- Scroll Top -->
+<a class="scroll-top" href="#" title="回到顶部">↑</a>
+
+<script>
+  // Toggle card expand/collapse
+  function toggleCard(card) {
+    const body = card.querySelector('.card-body');
+    const isExpanded = card.classList.contains('expanded');
+    
+    // Close all open cards
+    document.querySelectorAll('.news-card.expanded').forEach(c => {
+      c.classList.remove('expanded');
+      c.querySelector('.card-body').classList.remove('show');
+      const toggle = c.querySelector('.card-toggle');
+      if (toggle) toggle.innerHTML = '<span class="toggle-arrow">▼</span> 展开全文';
+    });
+
+    // Open clicked card if it wasn't already open
+    if (!isExpanded) {
+      card.classList.add('expanded');
+      body.classList.add('show');
+      const toggle = card.querySelector('.card-toggle');
+      if (toggle) toggle.innerHTML = '<span class="toggle-arrow">▼</span> 收起详情';
+      
+      // Smooth scroll to card
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 50);
+    }
+  }
+
+  // Scroll top
+  document.querySelector('.scroll-top').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Show scroll-top only when scrolled
+  window.addEventListener('scroll', () => {
+    const btn = document.querySelector('.scroll-top');
+    btn.style.opacity = window.scrollY > 300 ? '1' : '0';
+  });
+  document.querySelector('.scroll-top').style.opacity = '0';
+  document.querySelector('.scroll-top').style.transition = 'opacity 0.3s';
+
+  // Stagger animation on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.news-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s';
+    observer.observe(card);
+  });
+</script>
+</body>
+</html>

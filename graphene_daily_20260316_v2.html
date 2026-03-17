@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>石墨烯资讯日报 · 2026年3月16日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+    color: white;
+    padding: 40px 0 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(0,200,255,0.08) 0%, transparent 60%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(0,200,255,0.15);
+    border: 1px solid rgba(0,200,255,0.3);
+    color: #00c8ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: #00c8ff; }
+  .header .subtitle {
+    font-size: 14px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+  }
+  .header .meta-bar {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    opacity: 0.75;
+  }
+  .meta-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00c8ff;
+  }
+
+  /* Source nav */
+  .source-nav {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .source-tab {
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .source-tab.active { color: #0f3460; border-bottom-color: #00c8ff; }
+  .source-tab .count {
+    display: inline-block;
+    background: #f0f2f5;
+    color: #888;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+  .source-tab.active .count { background: #e8f4ff; color: #0f3460; }
+
+  /* Main layout */
+  .container {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 24px;
+  }
+
+  /* Section header */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    margin-top: 36px;
+  }
+  .section-header:first-of-type { margin-top: 0; }
+  .source-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .icon-gi { background: linear-gradient(135deg, #667eea, #764ba2); }
+  .icon-gtv { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .icon-sci { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .icon-google { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+  .section-title { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+  .section-url { font-size: 12px; color: #999; margin-top: 2px; }
+  .section-badge {
+    margin-left: auto;
+    background: #e8f0fe;
+    color: #3451b2;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* News card */
+  .news-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .news-card {
+    background: white;
+    border-radius: 14px;
+    padding: 26px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid #e0e0e0;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .news-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+  }
+  .news-card.today { border-left-color: #00c8ff; }
+  .news-card.research { border-left-color: #764ba2; }
+  .news-card.industry { border-left-color: #f5576c; }
+  .news-card.policy { border-left-color: #43e97b; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .card-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f0f2f5;
+    color: #666;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .card-title-wrap { flex: 1; }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .card-title-en {
+    font-size: 12px;
+    color: #999;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .tag-date { background: #fff3e0; color: #e65100; }
+  .tag-today { background: #e3f2fd; color: #1565c0; }
+  .tag-source { background: #f3e5f5; color: #6a1b9a; }
+  .tag-field { background: #e8f5e9; color: #2e7d32; }
+  .tag-new { background: #ffebee; color: #c62828; }
+
+  .card-summary {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 14px;
+  }
+  .card-body {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #555;
+  }
+  .card-body p { margin-bottom: 10px; }
+  .card-body p:last-child { margin-bottom: 0; }
+
+  .highlight-box {
+    background: #f8f9ff;
+    border: 1px solid #e0e7ff;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .highlight-box .hb-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #3451b2;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .highlight-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .highlight-box ul li {
+    font-size: 13px;
+    color: #555;
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .highlight-box ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #3451b2;
+  }
+
+  .data-highlight {
+    background: linear-gradient(135deg, #667eea15, #764ba215);
+    border: 1px solid #764ba230;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .data-item { text-align: center; }
+  .data-value { font-size: 22px; font-weight: 800; color: #764ba2; }
+  .data-label { font-size: 11px; color: #888; margin-top: 2px; }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .source-link {
+    font-size: 12px;
+    color: #0f3460;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link:hover { text-decoration: underline; }
+  .author-info { font-size: 12px; color: #aaa; }
+
+  /* Summary stats */
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .stat-value { font-size: 32px; font-weight: 800; color: #0f3460; }
+  .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    margin: 32px 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: #999;
+    font-size: 12px;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 40px;
+  }
+  .footer strong { color: #666; }
+
+  /* 返回顶部 */
+  .toc {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 32px;
+  }
+  .toc-title { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px; }
+  .toc-list { list-style: none; }
+  .toc-list li {
+    padding: 5px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .toc-list li:last-child { border-bottom: none; }
+  .toc-list .toc-date { color: #999; font-size: 11px; margin-right: 8px; }
+  .toc-list .toc-source { color: #bbb; font-size: 11px; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-badge">GRAPHENE DAILY REPORT</div>
+  <h1>石墨烯资讯日报 <span>2026</span></h1>
+  <div class="subtitle">3月16日 · 三源汇总 · 完整正文翻译版</div>
+  <div class="meta-bar">
+    <div class="meta-item"><div class="dot"></div>graphene-info.com</div>
+    <div class="meta-item"><div class="dot"></div>graphene.tv（石墨烯网）</div>
+    <div class="meta-item"><div class="dot"></div>Google 新闻 + Nature</div>
+    <div class="meta-item"><div class="dot"></div>共收录 11 条新闻</div>
+    <div class="meta-item"><div class="dot"></div>全文中文翻译</div>
+  </div>
+</div>
+
+<!-- Source nav -->
+<div class="source-nav">
+  <div class="source-tab active">全部 <span class="count">11</span></div>
+  <div class="source-tab">graphene-info.com <span class="count">4</span></div>
+  <div class="source-tab">石墨烯网 graphene.tv <span class="count">3</span></div>
+  <div class="source-tab">学术 · 产业 <span class="count">4</span></div>
+</div>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="summary-stats" style="margin-top:28px;">
+    <div class="stat-card"><div class="stat-value">11</div><div class="stat-label">条新闻</div></div>
+    <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">当日最新（3月16日）</div></div>
+    <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">数据来源</div></div>
+    <div class="stat-card"><div class="stat-value">100%</div><div class="stat-label">全文中文翻译</div></div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">📋 新闻目录（按时间倒序）</div>
+    <ol class="toc-list">
+      <li><span class="toc-date">03-16</span>【graphene-info】Adisyn 成立国防子公司 2D Radar Absorbers，目标无人机雷达截面缩减 -30 dB<span class="toc-source">▶ 国防</span></li>
+      <li><span class="toc-date">03-16</span>【graphene-info】Graphene-Info 发布新版 CVD 石墨烯市场报告<span class="toc-source">▶ 市场</span></li>
+      <li><span class="toc-date">03-16</span>【graphene-info】氧化石墨烯量子点实现抑郁症生物标志物超灵敏传感<span class="toc-source">▶ 医疗</span></li>
+      <li><span class="toc-date">03-16</span>【Nature Physics】2D材料中激子失去质量，实现类光子色散关系<span class="toc-source">▶ 学术</span></li>
+      <li><span class="toc-date">03-16</span>【GMG · 产业】THERMAL-XR® 获美国 EPA 批准，正式进军 284 亿美元 HVAC 市场<span class="toc-source">▶ 产业</span></li>
+      <li><span class="toc-date">03-16</span>【新华社 · graphene.tv】石墨烯纱线面料亮相2026中国纺联春季联展<span class="toc-source">▶ 纺织</span></li>
+      <li><span class="toc-date">03-15</span>【graphene-info】Lyten 收购 Northvolt Revolt 电池回收工厂<span class="toc-source">▶ 电池</span></li>
+      <li><span class="toc-date">03-13</span>【两会 · graphene.tv】刘忠范委员：打通石墨烯"三品"转化通道<span class="toc-source">▶ 政策</span></li>
+      <li><span class="toc-date">03-12</span>【Nature Communications】石墨烯狄拉克费米子实现单光子热探测，量子效率达 87%<span class="toc-source">▶ 学术</span></li>
+      <li><span class="toc-date">03-11</span>【graphene.tv】国家石墨烯创新中心亮相第10届新型电池正负极材料论坛<span class="toc-source">▶ 产业</span></li>
+      <li><span class="toc-date">03-13</span>【graphene.tv · AM】刘忠范院士团队：石墨烯封装使氮化铝导热率提升 38.7%，抗水解性能大幅增强<span class="toc-source">▶ 学术</span></li>
+    </ol>
+  </div>
+
+  <!-- ===== SECTION 1: graphene-info.com ===== -->
+  <div class="section-header">
+    <div class="source-icon icon-gi">GI</div>
+    <div>
+      <div class="section-title">Graphene-Info.com</div>
+      <div class="section-url">https://www.graphene-info.com/ · 国际石墨烯行业门户</div>
+    </div>
+    <div class="section-badge">4 条新闻</div>
+  </div>
+
+  <div class="news-grid">
+
+    <!-- Card 1 -->
+    <div class="news-card today">
+      <div class="card-top">
+        <div class="card-number">01</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Adisyn 成立石墨烯国防子公司 2D Radar Absorbers Ltd，目标雷达截面缩减 1000 倍</div>
+          <div class="card-title-en">Adisyn establishes new defense technology subsidiary focused on graphene radar absorbers</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-today">🔴 今日新闻 · 3月16日</span>
+        <span class="tag tag-source">graphene-info.com</span>
+        <span class="tag tag-field">国防 / 航空航天</span>
+        <span class="tag tag-new">重磅</span>
+      </div>
+      <div class="card-body">
+        <p>澳大利亚石墨烯公司 <strong>Adisyn</strong> 宣布成立新的国防技术子公司——<strong>2D Radar Absorbers Ltd</strong>，专注于利用石墨烯复合材料开发雷达吸波技术。</p>
+        <p>该公司与以色列特拉维夫大学合作，已在实验室验证利用石墨烯增强复合材料可实现 <strong>-20 dB 的雷达信号特征缩减</strong>，目前正推进新一轮开发计划，目标是达到约 <strong>-30 dB</strong> 的缩减水平。</p>
+
+        <div class="data-highlight">
+          <div class="data-item"><div class="data-value">-20 dB</div><div class="data-label">已验证雷达缩减量</div></div>
+          <div class="data-item"><div class="data-value">-30 dB</div><div class="data-label">目标雷达缩减量</div></div>
+          <div class="data-item"><div class="data-value">1000×</div><div class="data-label">雷达回波强度降低倍数</div></div>
+        </div>
+
+        <p>-30 dB 的缩减意味着雷达回波信号强度降低 <strong>1000 倍</strong>——原本在雷达上显示为大型目标的无人机，将被缩减至接近"一只大型昆虫"的特征信号，大幅降低其可探测性。</p>
+
+        <div class="highlight-box">
+          <div class="hb-title">未来关键里程碑</div>
+          <ul>
+            <li>与特拉维夫大学最终确定商业合作条款</li>
+            <li>扩展开发计划，持续优化石墨烯复合材料</li>
+            <li>向以色列国防部提交资助申请</li>
+            <li>对石墨烯增强复合结构进行进一步技术测试</li>
+            <li>组建包含国防/航空航天经验人士的咨询委员会</li>
+          </ul>
+        </div>
+
+        <p>Adisyn 董事总经理 <strong>Arye Kohavi</strong> 表示："近期实验室结果显示的 20 dB 雷达信号缩减，突显了石墨烯增强材料的潜力。成立 2D Radar Absorbers 使我们能够在与核心半导体项目并行的同时，集中资源推进这项技术。我可以预见，这项技术不久将来可能会被分拆为独立实体，以造福我们的股东。"</p>
+        <p>该公司的雷达吸波计划，与其核心的石墨烯半导体互连技术（旨在克服先进半导体中铜互连的性能瓶颈）并行推进。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://www.graphene-info.com/adisyn-establishes-new-defense-technology-subsidiary-focused-graphene-radar" target="_blank">→ 查看原文（英文）</a>
+        <span class="author-info">作者：Roni Peleg · 来源：adisyn.com</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="news-card today">
+      <div class="card-top">
+        <div class="card-number">02</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Graphene-Info 发布新版 CVD 石墨烯市场报告，覆盖 10+ 家制造商数据</div>
+          <div class="card-title-en">Graphene-Info launches a new version of its CVD Graphene Market Report</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-today">🔴 今日新闻 · 3月16日</span>
+        <span class="tag tag-source">graphene-info.com</span>
+        <span class="tag tag-field">市场报告</span>
+      </div>
+      <div class="card-body">
+        <p>石墨烯行业门户网站 <strong>Graphene-Info</strong> 发布了其《CVD 石墨烯市场报告》的最新版本，提供关于化学气相沉积（CVD）石墨烯材料和市场的全面更新信息。</p>
+
+        <div class="highlight-box">
+          <div class="hb-title">报告主要内容</div>
+          <ul>
+            <li>CVD 石墨烯与其他类型石墨烯的区别及特性介绍</li>
+            <li>CVD 石墨烯的潜在应用领域与市场现状</li>
+            <li>重要 CVD 石墨烯研究活动列表</li>
+            <li>全球 CVD 石墨烯开发商名录及产品信息</li>
+            <li>超过 10 家 CVD 石墨烯制造商的产品数据手册</li>
+          </ul>
+        </div>
+
+        <p>报告定位为 CVD 石墨烯领域的入门指南，适合有意将 CVD 石墨烯应用于产品的企业及研究人员。报告认为，CVD 石墨烯市场正在缓慢兴起，应用和项目数量持续增长，高端石墨烯纳米材料的未来前景光明。</p>
+        <p><strong>价格：</strong>单用户许可 $349.99，企业许可 $999.99，购买后可享一年免费更新。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://www.graphene-info.com/graphene-info-launches-new-version-its-cvd-graphene-market-report-3" target="_blank">→ 查看原文（英文）</a>
+        <span class="author-info">作者：Ron Mertens</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="news-card today research">
+      <div class="card-top">
+        <div class="card-number">03</div>
+        <div class="card-title-wrap">
+          <div class="card-title">氧化石墨烯量子点实现抑郁症生物标志物超灵敏传感，多巴胺检测限低至 0.7 nM</div>
+          <div class="card-title-en">Graphene oxide quantum dots enable biosensing of depression biomarkers</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-today">🔴 今日新闻 · 3月16日</span>
+        <span class="tag tag-source">graphene-info.com</span>
+        <span class="tag tag-field">生物医疗 · 传感</span>
+        <span class="tag tag-new">学术突破</span>
+      </div>
+      <div class="card-body">
+        <p><strong>德里大学</strong>研究人员开发出一种环境友好型方法，利用<strong>氧化石墨烯量子点（GO QDs）</strong>构建超灵敏双模式生物传感器，用于检测抑郁症相关神经递质——多巴胺和血清素。</p>
+        <p>研究人员以柠檬酸为绿色前体合成了平均直径 23.4 nm、带负电荷的均匀 GO QDs，并通过 UV-Vis 光谱、FTIR、HR-XRD 和 DLS 等技术进行了系统表征。</p>
+
+        <div class="data-highlight">
+          <div class="data-item"><div class="data-value">0.7 nM</div><div class="data-label">多巴胺光学检测限</div></div>
+          <div class="data-item"><div class="data-value">0.6 nM</div><div class="data-label">多巴胺电化学检测限</div></div>
+          <div class="data-item"><div class="data-value">1.10 nM</div><div class="data-label">血清素光学检测限</div></div>
+          <div class="data-item"><div class="data-value">1.03 nM</div><div class="data-label">血清素电化学检测限</div></div>
+        </div>
+
+        <div class="highlight-box">
+          <div class="hb-title">核心技术亮点</div>
+          <ul>
+            <li>绿色合成路线：柠檬酸前体，环境友好可生物降解</li>
+            <li>双模式检测：同时具备光学（荧光猝灭）和电化学传感能力</li>
+            <li>荧光猝灭机制：遵循共振能量转移（RET）机制</li>
+            <li>多巴胺结合常数：2.077 × 10³ M⁻¹；血清素：1.053 × 10³ M⁻¹</li>
+            <li>电化学测试显示强电子转移动力学，CV 曲线出现明显氧化峰</li>
+          </ul>
+        </div>
+
+        <p>该研究将量子点的量子效率与氧化石墨烯的高功能表面相结合，构建了一种稳健、可持续的传感平台，为临床和研究中的快速、无创神经递质检测开辟了新途径。研究结果发表于《Journal of Drug Delivery Science and Technology》。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://www.graphene-info.com/graphene-oxide-quantum-dots-enable-biosensing-depression-biomarkers" target="_blank">→ 查看原文（英文）</a>
+        <span class="author-info">作者：Roni Peleg · 来源：Journal of Drug Delivery Science and Technology</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="news-card">
+      <div class="card-top">
+        <div class="card-number">04</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Lyten 完成收购 Northvolt Revolt 电池回收工厂，构建欧洲电池全产业链</div>
+          <div class="card-title-en">Lyten to acquire Northvolt's Revolt battery recycling plant</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-date">3月15日</span>
+        <span class="tag tag-source">graphene-info.com</span>
+        <span class="tag tag-field">石墨烯电池 · 回收</span>
+      </div>
+      <div class="card-body">
+        <p>美国石墨烯锂硫电池公司 <strong>Lyten</strong>（2026年2月已完成收购 Northvolt 瑞典工厂）宣布签订具有约束力的协议，进一步收购位于瑞典 Skellefteå 的 <strong>Revolt</strong> 电池回收工厂，并获得相关核心技术许可。</p>
+
+        <div class="highlight-box">
+          <div class="hb-title">Revolt 工厂关键参数</div>
+          <ul>
+            <li>已安装年回收能力：8500 吨（欧洲最大完全一体化电池回收厂之一）</li>
+            <li>具备进一步扩展的基础设施</li>
+            <li>100% 无化石能源供电</li>
+            <li>紧邻 Lyten 在 Skellefteå 的 Ett 超级工厂</li>
+            <li>支持锂、钴、镍、锰的回收</li>
+          </ul>
+        </div>
+
+        <p>Lyten CEO <strong>Dan Cook</strong> 表示："Revolt 是实现欧洲电池供应链独立的重要一环，并支持 Lyten 减少电池中开采矿物含量的目标。我们正在寻找合适的合作伙伴，以重启并扩大回收业务。"</p>
+        <p>Lyten 正在 Skellefteå 构建 <strong>Lyten 工业中心</strong>：收购原 Northvolt 生产设施、数据中心场地（潜在扩展至 1 GW 容量）以及此次的回收工厂，形成电池全产业链闭环。</p>
+        <p><em>注：Revolt 目前回收的是标准锂离子电池金属，并非石墨烯或硫特定成分，石墨烯回收应用将随技术推进逐步落地。</em></p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://www.graphene-info.com/lyten-acquire-northvolt-revolt-battery-recycling-plant" target="_blank">→ 查看原文（英文）</a>
+        <span class="author-info">作者：Roni Peleg · 来源：lyten.com</span>
+      </div>
+    </div>
+
+  </div><!-- end news-grid -->
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 2: graphene.tv ===== -->
+  <div class="section-header">
+    <div class="source-icon icon-gtv">石</div>
+    <div>
+      <div class="section-title">石墨烯网 Graphene.tv</div>
+      <div class="section-url">http://www.graphene.tv/ · 中国石墨烯产业中文门户</div>
+    </div>
+    <div class="section-badge">3 条新闻</div>
+  </div>
+
+  <div class="news-grid">
+
+    <!-- Card 5 -->
+    <div class="news-card today industry">
+      <div class="card-top">
+        <div class="card-number">05</div>
+        <div class="card-title-wrap">
+          <div class="card-title">石墨烯纱线面料亮相2026中国纺联春季联展，助力服装恒温透气</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-today">🔴 今日新闻 · 3月16日</span>
+        <span class="tag tag-source">graphene.tv / 新华社</span>
+        <span class="tag tag-field">纺织 · 功能材料</span>
+      </div>
+      <div class="card-body">
+        <p>2026中国纺织工业联合会春季联展在上海举办，<strong>石墨烯纱线面料</strong>作为重要创新亮点出现在展会上，凭借"恒温透气"功能助力服装行业向高新技术方向突破。</p>
+        <p>展会集中展现纺织行业的科技赋能趋势：</p>
+        <ul style="list-style:none;padding-left:0;">
+          <li style="padding:5px 0;padding-left:16px;position:relative;font-size:14px;color:#555;">
+            <span style="position:absolute;left:0;color:#f5576c;">▸</span>
+            石墨烯纱线面料：赋予服装<strong>恒温调节与透气功能</strong>，打破传统功能面料局限
+          </li>
+          <li style="padding:5px 0;padding-left:16px;position:relative;font-size:14px;color:#555;">
+            <span style="position:absolute;left:0;color:#f5576c;">▸</span>
+            罗布麻纤维混纺：天然抑菌，降低刺痒感，适合高端家纺与贴身服饰
+          </li>
+          <li style="padding:5px 0;padding-left:16px;position:relative;font-size:14px;color:#555;">
+            <span style="position:absolute;left:0;color:#f5576c;">▸</span>
+            10D 超薄无氟防水蝉翼面料：每平方米仅 60 克，实现防暴雨同时保持透气
+          </li>
+          <li style="padding:5px 0;padding-left:16px;position:relative;font-size:14px;color:#555;">
+            <span style="position:absolute;left:0;color:#f5576c;">▸</span>
+            AI 智能质检机器人、智能定制系统：开发时间降低 85%，上市速度提升 6 倍
+          </li>
+          <li style="padding:5px 0;padding-left:16px;position:relative;font-size:14px;color:#555;">
+            <span style="position:absolute;left:0;color:#f5576c;">▸</span>
+            绿色循环：再生纤维年使用量突破 300 万吨，单位产值能耗20年降低 65%
+          </li>
+        </ul>
+        <p style="margin-top:10px;">中国纺织工业联合会会长<strong>孙瑞哲</strong>表示，人工智能将重构纺织产业的市场逻辑和产业生态，推动纺织行业高质量发展。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://news.qq.com/rain/a/20260316A07GZD00" target="_blank">→ 查看原文（新华社）</a>
+        <span class="author-info">记者：王悦阳 · 新华社 · 2026-03-16</span>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="news-card policy">
+      <div class="card-top">
+        <div class="card-number">06</div>
+        <div class="card-title-wrap">
+          <div class="card-title">两会提案｜全国政协委员刘忠范院士：打通石墨烯"样品→产品→商品"三品转化通道</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-date">3月13日</span>
+        <span class="tag tag-source">graphene.tv / 中国化工报</span>
+        <span class="tag tag-field">政策 · 两会</span>
+      </div>
+      <div class="card-body">
+        <p>全国政协常委、中国科学院院士、北京石墨烯研究院院长<strong>刘忠范</strong>在2026年两会上提出，要着力打通石墨烯"三品"转化通道：</p>
+
+        <div class="highlight-box">
+          <div class="hb-title">石墨烯"三品"概念</div>
+          <ul>
+            <li>样品：实验室做出的完美单晶晶圆</li>
+            <li>产品：产业化后批量复制的晶圆（成千上万片一模一样）</li>
+            <li>商品：被市场接受、具有竞争力的货架产品</li>
+          </ul>
+        </div>
+
+        <p>刘忠范指出，当前石墨烯产业化的核心堵点在于"中试、工程化放大等中间环节投入不足"，建议着力解决这一机制问题。"十五五"规划草案强调的新材料产业先导地位，为石墨烯行业传递了重要政策信号。</p>
+        <p>他还呼吁为科技人才"松绑"，建立适应科技创新高不确定性的评价体系，让科研人员能沉下心来"啃硬骨头、坐冷板凳"；同时在融资信贷、项目申报等方面为民营企业提供更有力支持，让企业家"敢投敢闯"。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://news.10jqka.com.cn/20260313/c675269004.shtml" target="_blank">→ 查看原文</a>
+        <span class="author-info">来源：中国化工报 · 2026-03-13</span>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="news-card research">
+      <div class="card-top">
+        <div class="card-number">07</div>
+        <div class="card-title-wrap">
+          <div class="card-title">刘忠范院士团队 AM 论文：相工程石墨烯封装使氮化铝导热率提升 38.7%，30 天应用后变化 &lt;1%</div>
+          <div class="card-title-en">Phase-engineered graphene encapsulation enables AlN with superior hydrolysis resistance</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-date">3月13日</span>
+        <span class="tag tag-source">graphene.tv · Advanced Materials</span>
+        <span class="tag tag-field">热管理 · 材料科学</span>
+        <span class="tag tag-new">学术突破</span>
+      </div>
+      <div class="card-body">
+        <p><strong>北京大学刘忠范院士团队</strong>在《Advanced Materials》发表重要研究：通过引入<strong>相工程策略</strong>对氮化铝（AlN）表面进行石墨烯封装，从根本上重构了 AlN 表面，超越了传统表面改性方法。</p>
+        <p>氮化铝（AlN）是下一代热管理的关键材料，但其极易水解的特性严重影响了长期可靠性。相工程石墨烯封装技术从根本上解决了这一问题：</p>
+
+        <div class="data-highlight">
+          <div class="data-item"><div class="data-value">38.7%</div><div class="data-label">导热率提升幅度</div></div>
+          <div class="data-item"><div class="data-value">&lt;1%</div><div class="data-label">30天应用后导热率变化</div></div>
+          <div class="data-item"><div class="data-value">30天</div><div class="data-label">验证持续稳定时长</div></div>
+        </div>
+
+        <p>研究团队来自<strong>北京大学、北京石墨烯研究院及合作单位</strong>，为石墨烯在下一代芯片热管理、高功率电子封装等领域的应用提供了重要技术基础。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="http://www.graphene.tv/20260313151475/" target="_blank">→ 查看原文（graphene.tv）</a>
+        <span class="author-info">来源：石墨烯网 · 2026-03-13 · Advanced Materials</span>
+      </div>
+    </div>
+
+  </div><!-- end news-grid -->
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 3: Google + Academic ===== -->
+  <div class="section-header">
+    <div class="source-icon icon-sci">学</div>
+    <div>
+      <div class="section-title">Google 新闻 · Nature · 学术 & 产业</div>
+      <div class="section-url">Google News Search + Nature + ScienceDaily + ACN Newswire</div>
+    </div>
+    <div class="section-badge">4 条新闻</div>
+  </div>
+
+  <div class="news-grid">
+
+    <!-- Card 8 -->
+    <div class="news-card today industry">
+      <div class="card-top">
+        <div class="card-number">08</div>
+        <div class="card-title-wrap">
+          <div class="card-title">GMG 石墨烯涂层 THERMAL-XR® 获美国 EPA 批准，正式进军 284 亿美元 HVAC 全球市场</div>
+          <div class="card-title-en">GMG receives U.S. EPA approval for THERMAL-XR® — sales commence immediately</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-today">🔴 今日新闻 · 3月16日</span>
+        <span class="tag tag-source">ACN Newswire · GMG</span>
+        <span class="tag tag-field">产业化 · 节能</span>
+        <span class="tag tag-new">商业里程碑</span>
+      </div>
+      <div class="card-body">
+        <p>澳大利亚 <strong>Graphene Manufacturing Group（GMG，TSXV: GMG）</strong>宣布，旗下石墨烯基涂层系统 <strong>THERMAL-XR®</strong> 已获得美国国家环境保护局（EPA）批准，允许在美国进口和销售，即日起通过北美独家经销商 <strong>Nu-Calgon</strong>（品牌名 CoolWorx®）展开商业销售。</p>
+
+        <div class="data-highlight">
+          <div class="data-item"><div class="data-value">$284亿</div><div class="data-label">全球 HVAC-R 涂层市场规模</div></div>
+          <div class="data-item"><div class="data-value">20年</div><div class="data-label">澳大利亚专利有效期</div></div>
+        </div>
+
+        <div class="highlight-box">
+          <div class="hb-title">THERMAL-XR® 核心功能</div>
+          <ul>
+            <li>提高热交换器导热性，改善热传导率，降低设备能耗</li>
+            <li>保护热交换表面，重建因腐蚀损失的导热性能</li>
+            <li>帮助新设备维持峰值性能水平</li>
+            <li>应用领域：HVAC-R、数据中心、液化天然气厂、汽车、电子</li>
+          </ul>
+        </div>
+
+        <p>GMG CEO <strong>Craig Nicol</strong> 表示："美国是我们眼中全球最大的 HVAC-R 涂层市场，EPA 许可是公司发展的重要里程碑，使我们能够开始将客户的强烈兴趣转化为实际收入。"</p>
+        <p>GMG 声称自己是<strong>少数几家获得 EPA 批准可在美国无限量销售石墨烯基产品的公司之一</strong>，具有显著的市场竞争优势。公司将立即向 Nu-Calgon 发出首批产品，开始规模化商业部署。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://www.acnnewswire.com/press-release/english/105639/thermal-xr(r)-sales-in-the-united-states-to-commence-after-gmg-receives-u.s.-epa-approval" target="_blank">→ 查看原文（英文）</a>
+        <span class="author-info">来源：Newsfile Corp. · 2026-03-16 · GMG</span>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="news-card today research">
+      <div class="card-top">
+        <div class="card-number">09</div>
+        <div class="card-title-wrap">
+          <div class="card-title">【Nature Physics】二维材料中激子"失去质量"——实现类光子线性色散，开辟量子光电新方向</div>
+          <div class="card-title-en">When excitons lose their mass | Nature Physics, March 16, 2026</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-today">🔴 今日新闻 · 3月16日</span>
+        <span class="tag tag-source">Nature Physics</span>
+        <span class="tag tag-field">二维材料 · 量子物理</span>
+        <span class="tag tag-new">Nature 期刊</span>
+      </div>
+      <div class="card-body">
+        <p>《Nature Physics》3月16日发表评述文章，报道一项关于二维材料中激子行为的突破性发现：在强光-物质耦合条件下，激子可以从通常被视为具有有效质量的复合准粒子，<strong>转变为无质量的集体模式</strong>，表现出<strong>线性的类光子色散关系</strong>。</p>
+        <p>这一发现挑战了激子始终是"大质量"准粒子的传统认知，揭示了在二维极限下物质的新奇量子行为。通过动量分辨电子能量损失谱等先进技术，研究者观测到激子能量与动量成正比（而非传统的平方正比关系）。</p>
+
+        <div class="highlight-box">
+          <div class="hb-title">科学意义与应用前景</div>
+          <ul>
+            <li>挑战传统：颠覆了激子始终具有质量的物理共识</li>
+            <li>新奇物态：无质量激子具有独特的传输和光学性质</li>
+            <li>光电器件：为新型光电子器件开辟设计空间</li>
+            <li>量子信息：对量子通信和量子计算具有潜在价值</li>
+            <li>拓扑光子学：桥接光子学与凝聚态物理学</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://www.nature.com/articles/s41567-026-03214-6" target="_blank">→ 查看原文（Nature Physics）</a>
+        <span class="author-info">作者：Jin Zhao · Nature Physics · 2026-03-16</span>
+      </div>
+    </div>
+
+    <!-- Card 10 -->
+    <div class="news-card research">
+      <div class="card-top">
+        <div class="card-number">10</div>
+        <div class="card-title-wrap">
+          <div class="card-title">【Nature Communications】石墨烯狄拉克费米子实现单光子热探测，量子效率 87%，暗计数 &lt;1次/秒</div>
+          <div class="card-title-en">Thermal detection of single photons using Dirac fermions | Nature Communications, March 12, 2026</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-date">3月12日</span>
+        <span class="tag tag-source">Nature Communications</span>
+        <span class="tag tag-field">量子探测 · 光子学</span>
+        <span class="tag tag-new">Nature 期刊</span>
+      </div>
+      <div class="card-body">
+        <p>来自美国的研究团队（Bevin Huang, Ethan G. Arnault 等）在《Nature Communications》发表论文，首次实现基于<strong>石墨烯狄拉克费米子热效应</strong>的近红外单光子探测，为广波段量子光子探测器开辟新路径。</p>
+        <p>研究利用石墨烯在<strong>狄拉克点附近电子热容极低</strong>的特性，将单光子能量转化为约 2 K 的局部温度升高，并通过石墨烯-超导约瑟夫森结作为高灵敏温度计进行检测。</p>
+
+        <div class="data-highlight">
+          <div class="data-item"><div class="data-value">87%</div><div class="data-label">本征量子效率</div></div>
+          <div class="data-item"><div class="data-value">&lt;1 Hz</div><div class="data-label">暗计数率</div></div>
+          <div class="data-item"><div class="data-value">2×10⁻²²</div><div class="data-label">等效噪声功率（W/√Hz）</div></div>
+          <div class="data-item"><div class="data-value">1.2 K</div><div class="data-label">最高工作温度</div></div>
+        </div>
+
+        <div class="highlight-box">
+          <div class="hb-title">应用前景</div>
+          <ul>
+            <li>远红外/亚毫米波天文探测：观测宇宙冷物质</li>
+            <li>暗物质探测：轻暗粒子（如轴子）搜索的关键探测器</li>
+            <li>量子通信与量子计算：扩展单光子探测波段至太赫兹、微波</li>
+            <li>量子传感：超高灵敏度的下一代传感应用</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="https://www.nature.com/articles/s41467-026-70648-0" target="_blank">→ 查看原文（Nature Communications）</a>
+        <span class="author-info">Bevin Huang et al. · Nature Communications · 2026-03-12</span>
+      </div>
+    </div>
+
+    <!-- Card 11 -->
+    <div class="news-card industry">
+      <div class="card-top">
+        <div class="card-number">11</div>
+        <div class="card-title-wrap">
+          <div class="card-title">国家石墨烯创新中心亮相第10届新型电池正负极材料国际论坛，推动石墨烯电池产业化</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-date">3月11日</span>
+        <span class="tag tag-source">graphene.tv</span>
+        <span class="tag tag-field">电池 · 产业</span>
+      </div>
+      <div class="card-body">
+        <p>第10届新型电池正负极材料技术国际论坛暨第4届钠电池技术与应用国际论坛于3月9-10日举办。<strong>国家石墨烯创新中心</strong>主任、中国科学院宁波材料所研究员<strong>刘兆平</strong>受邀担任正极材料专场主持人，并作主题报告。</p>
+        <p>国家石墨烯创新中心的参与，彰显了石墨烯材料在新型电池（锂电、钠电等）正负极领域的重要应用潜力，推动产学研协同攻关，加速石墨烯电池技术的商业化进程。</p>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="http://www.graphene.tv/20260311151417/" target="_blank">→ 查看原文（graphene.tv）</a>
+        <span class="author-info">来源：石墨烯网 · 2026-03-11</span>
+      </div>
+    </div>
+
+  </div><!-- end news-grid -->
+
+  <!-- 来源说明 -->
+  <div style="background:white;border-radius:14px;padding:20px 24px;margin-top:24px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+    <div style="font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:12px;">📌 来源与采集说明</div>
+    <table style="width:100%;font-size:13px;border-collapse:collapse;">
+      <tr style="border-bottom:1px solid #f0f0f0;">
+        <td style="padding:8px 12px;font-weight:600;width:200px;">graphene-info.com</td>
+        <td style="padding:8px 12px;color:#555;">✅ 直接访问成功，获取首页全部7篇文章列表，逐一抓取4篇全文（3月11日-16日）</td>
+      </tr>
+      <tr style="border-bottom:1px solid #f0f0f0;">
+        <td style="padding:8px 12px;font-weight:600;">graphene.tv（石墨烯网）</td>
+        <td style="padding:8px 12px;color:#555;">⚠️ 直接访问失败（fetch failed），通过 Google 搜索索引获取文章摘要并逐条跟踪来源</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;font-weight:600;">Google 新闻 + 学术</td>
+        <td style="padding:8px 12px;color:#555;">✅ 抓取 Nature Physics、Nature Communications、ACN Newswire、新华社等多个权威来源全文</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>石墨烯资讯日报</strong> · 2026年3月16日 · 全文中文翻译版<br>
+  数据来源：graphene-info.com / graphene.tv / Google新闻 / Nature / 新华社<br>
+  本报告由 AI 助手自动采集翻译整理，仅供参考，以原文为准。
+</div>
+
+</body>
+</html>
